@@ -9,6 +9,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 
 from api.v1 import contacts, health, scans, verify
+from api.v1 import analyse, autopilot  # SecureVista v2.3 additive
 from config import settings
 from db.database import init_db
 from models.model_cache import load_all_models
@@ -47,8 +48,11 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title=settings.APP_NAME,
-    version="1.0.0",
-    description="Real-time deepfake image and phishing text detection API.",
+    version="2.3.0",
+    description=(
+        "TrustEngine API + SecureVista v2.3 — Cyber fraud detection with "
+        "HF models (DistilBERT, WavLM, ONNX URL CNN) and NVIDIA NIM Autopilot."
+    ),
     lifespan=lifespan,
 )
 
@@ -61,10 +65,13 @@ app.add_middleware(
 )
 app.add_middleware(RequestLogMiddleware)
 
-app.include_router(verify.router, prefix=settings.API_PREFIX, tags=["Verify"])
-app.include_router(contacts.router, prefix=settings.API_PREFIX, tags=["Contacts"])
-app.include_router(scans.router, prefix=settings.API_PREFIX, tags=["Scans"])
-app.include_router(health.router, prefix=settings.API_PREFIX, tags=["Health"])
+app.include_router(verify.router,    prefix=settings.API_PREFIX, tags=["Verify"])
+app.include_router(contacts.router,  prefix=settings.API_PREFIX, tags=["Contacts"])
+app.include_router(scans.router,     prefix=settings.API_PREFIX, tags=["Scans"])
+app.include_router(health.router,    prefix=settings.API_PREFIX, tags=["Health"])
+# ── SecureVista v2.3 — Additive Routers ──────────────────────────────────────
+app.include_router(analyse.router,   prefix=settings.API_PREFIX, tags=["SecureVista Analyse"])
+app.include_router(autopilot.router, prefix=settings.API_PREFIX, tags=["SecureVista Autopilot"])
 
 
 @app.get("/")

@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """TrustEngine Production Settings - v2.0"""
+    """TrustEngine Production Settings - v2.0 + SecureVista v2.3 Additive"""
     model_config = SettingsConfigDict(env_file=".env")
 
     # ─── API Configuration ─────────────────────────────
@@ -26,7 +26,7 @@ class Settings(BaseSettings):
     FINETUNED_TEXT_MODEL: str = ""    # e.g. "./fine_tuned/text_model"
     
     # Model loading
-    WARM_MODELS_ON_STARTUP: bool = False
+    WARM_MODELS_ON_STARTUP: bool = True
     DEVICE: str = "cpu"  # "cuda" if GPU available
     MODEL_CACHE_DIR: str = "./model_cache"
 
@@ -60,6 +60,51 @@ class Settings(BaseSettings):
     IMAGE_MAX_SIZE_MB: int = 10
     TEXT_MAX_LENGTH: int = 5000
     TEXT_MIN_LENGTH: int = 3
+
+    # ═══════════════════════════════════════════════════════════════════════
+    # SecureVista v2.3 — Additive Configuration (NIM + RAG + Audio + UPI)
+    # ═══════════════════════════════════════════════════════════════════════
+
+    # ─── NVIDIA NIM API Keys ───────────────────────────────────────────────
+    NVIDIA_API_KEY: str        = ""   # Universal fallback key
+    NVIDIA_API_KEY_LLM: str    = ""   # Main reasoning LLM  (Llama-3.1)
+    NVIDIA_API_KEY_EMBED: str  = ""   # Embeddings for RAG
+    NVIDIA_API_KEY_SAFETY: str = ""   # Content safety (nemotron-3)
+
+    # ─── NVIDIA NIM Model IDs ─────────────────────────────────────────────
+    NIM_BASE_URL: str     = "https://integrate.api.nvidia.com/v1"
+    NIM_LLM_MODEL: str    = "meta/llama-3.1-8b-instruct"
+    NIM_EMBED_MODEL: str  = "nvidia/nv-embedqa-e5-v5"
+    NIM_SAFETY_MODEL: str = "nvidia/nemotron-3-content-safety"
+
+    # ─── v2.3 Feature Flags ───────────────────────────────────────────────
+    ENABLE_NIM_AUTOPILOT: bool   = True
+    ENABLE_URL_ONNX_MODEL: bool  = True
+    ENABLE_AUDIO_WAVLM: bool     = True
+    ENABLE_UPI_ML_ENSEMBLE: bool = True
+    ENABLE_RAG: bool             = True
+
+    # ─── Risk Thresholds (NIM Autopilot triggers above these) ────────────
+    TH_SMS_HIGH: float   = 45.0
+    TH_URL_HIGH: float   = 35.0
+    TH_AUDIO_HIGH: float = 30.0
+    TH_UPI_HIGH: float   = 35.0
+
+    # ─── v2.3 HF / ONNX Model IDs ────────────────────────────────────────
+    WAVLM_MODEL_ID: str    = "DavidCombei/wavLM-base-Deepfake_V2"
+    WHISPER_MODEL: str     = "base"   # tiny | base | small
+    URL_ONNX_MODEL_ID: str = "pirocheto/phishing-url-detection"
+    UPI_MODEL_PATH: str    = "./model_cache/upi_ensemble.pkl"
+
+    # ─── ChromaDB (RAG vector store) ─────────────────────────────────────
+    CHROMA_PERSIST_DIR: str = "./chroma_db"
+    RAG_TOP_K: int          = 5
+
+    # ─── Supabase (production DB — optional) ─────────────────────────────
+    SUPABASE_URL: str         = ""
+    SUPABASE_ANON_KEY: str    = ""
+    SUPABASE_SERVICE_KEY: str = ""
+    DATABASE_URL: str         = ""   # postgresql://postgres.xxx:[PASS]@host:6543/postgres
 
 
 settings = Settings()

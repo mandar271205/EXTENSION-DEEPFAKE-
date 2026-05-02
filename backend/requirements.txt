@@ -16,3 +16,26 @@ scikit-learn==1.5.2
 pytest==8.3.3
 httpx==0.27.2
 python-dotenv==1.0.1
+
+# ── SecureVista v2.3 — Additive Dependencies ──────────────────────────────────
+# NIM LLM client (OpenAI-compatible)
+openai>=1.30.0
+
+# RAG vector store
+chromadb>=0.5.0
+
+# URL ONNX model runner + HuggingFace tokenizers
+onnxruntime>=1.18.0
+tokenizers>=0.19.0
+
+# UPI ML ensemble
+xgboost>=2.0.0
+
+# Audio deepfake + ASR
+openai-whisper>=20231117
+librosa>=0.10.0
+soundfile>=0.12.1
+
+# Supabase (optional production DB)
+supabase>=2.4.0
+psycopg2-binary>=2.9.9

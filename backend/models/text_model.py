@@ -55,6 +55,16 @@ def get_text_model():
         _text_model = AutoModelForSequenceClassification.from_pretrained(model_id, torch_dtype=torch.float32)
         _text_model = _text_model.to("cpu")
         _text_model.eval()
+        
+        try:
+            import torch.quantization
+            _text_model = torch.quantization.quantize_dynamic(
+                _text_model, {torch.nn.Linear}, dtype=torch.qint8
+            )
+            logger.info("Text model dynamically quantized for CPU inference speedup.")
+        except Exception as q_exc:
+            logger.warning("Dynamic quantization failed: %s", q_exc)
+            
         _model_id = model_id
         _load_error = None
         logger.info("Text model ready.")
