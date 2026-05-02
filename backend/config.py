@@ -17,6 +17,10 @@ class Settings(BaseSettings):
     IMAGE_MODEL_ID: str = "prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2"
     TEXT_MODEL_ID: str = "cybersectony/phishing-email-detection-distilbert_v2.4.1"
     
+    # Tier 2 LLM explanation (optional, GPU only)
+    ENABLE_LLM_EXPLANATION: bool = False
+    LLM_EXPLANATION_MODEL: str = "MBZUAI/Qwen-2.5-VL-Instruct-3B-Pointwise-DFJ"
+    
     # Fine-tuned model paths (override if using custom fine-tuned models)
     FINETUNED_IMAGE_MODEL: str = ""   # e.g. "./fine_tuned/image_model"
     FINETUNED_TEXT_MODEL: str = ""    # e.g. "./fine_tuned/text_model"
